@@ -37,6 +37,12 @@ editanything report.pdf, external         // hand off to the OS default app
 ## Install
 
 ```stata
+ssc install editanything
+```
+
+To install the development version from this repository instead:
+
+```stata
 net install editanything, from("https://raw.githubusercontent.com/ericabooth/EditAnything-stata-public/main/") replace force
 help editanything
 ```
