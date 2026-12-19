@@ -1,6 +1,6 @@
 # editanything
 
-**One Stata command to quickly open *any* text file from your Stata command line in your Do-file Editor, Viewer, or OS default app — not just `.ado`.**
+**One Stata command to quickly open *any* text file from your Stata command line in your Do-file Editor, Viewer, or OS default app, not just `.ado`.**
 
 `editanything` is a drop-in upgrade to SSC's [`adoedit`](https://ideas.repec.org/c/boc/bocode/s457486.html). It searches the ado-path for the file you name (or goes to the exact file if path provided), opens it in the Do-file Editor by default (or view in the smcl viewer), and adds a stack of useful options for everything else you'd want to do with a text file from inside Stata.
 
@@ -21,14 +21,14 @@ editanything report.pdf, external         // hand off to the OS default app
 ## Why you'd reach for this
 
 - **It's not just `.ado`.** `.sthlp`, `.hlp`, `.smcl`, `.do`, `.mata`, `.md`, `.html`, `.tex`, `.csv`, `.tsv`, `.txt`, `.raw`, `.log`, `.R`, `.py`, `.json`, `.yaml`, `.toml`, `.ini`, `.sql`, `.sh`, `.bat`, ... all open the same way.
-- **It finds the file.** Searches the current directory, the full Stata ado-path, and `PERSONAL` — so `editanything regress` just works without you knowing where it lives.
-- **It won't clobber Stata.** Refuses to edit `/ado/base/` and `/ado/updates/` files in place. Use `replace` to clone the file into `PERSONAL` first; your edits survive Stata updates.
+- **It finds the file.** Searches the current directory, the full Stata ado-path, and `PERSONAL`, so `editanything regress` just works without you knowing where the file is stored.
+- **It won't clobber Stata.** It will not edit `/ado/base/` and `/ado/updates/` files in place. Use `replace` to clone the file into `PERSONAL` first; your edits survive Stata updates.
 - **Right tool for the job.**
-  - `editor` (default) — open in the Do-file Editor.
-  - `view` — render `.sthlp`/`.smcl` in the Viewer; show other text as-is.
-  - `external` — let the OS open it (BBEdit, VS Code, Notepad++, Preview, Excel, ...). Paths with spaces, accents and apostrophes are passed intact, and an opener failure is reported (rc 691).
-  - `showpath` — return the clickable path without opening anything.
-  - `clipboard` — copy the file's contents to the system clipboard. A failed or missing `pbcopy`/`xclip` is reported (rc 691).
+  - `editor` (default): open in the Do-file Editor.
+  - `view`: render `.sthlp`/`.smcl` in the Viewer; show other text as-is.
+  - `external`: let the OS open it (BBEdit, VS Code, Notepad++, Preview, Excel, ...). Paths with spaces, accents and apostrophes are passed intact, and an opener failure is reported (rc 691).
+  - `showpath`: return the clickable path without opening anything.
+  - `clipboard`: copy the file's contents to the system clipboard. A failed or missing `pbcopy`/`xclip` is reported (rc 691).
 - **`new`-as-an-option** spins up an empty file and opens it.
 - **Returns the absolute path** in `r(file)` for scripting.
 
@@ -93,7 +93,7 @@ editanything raw/survey_responses.csv, view
 editanything ttest, replace
 ```
 
-That copies `…/ado/base/t/ttest.ado` into your `PERSONAL` directory and opens **the copy** — Stata updates won't overwrite your changes.
+That copies `…/ado/base/t/ttest.ado` into your `PERSONAL` directory and opens **the copy**, so Stata updates won't overwrite your changes.
 
 ### Start a brand-new file
 
@@ -163,14 +163,14 @@ Full reference: `help editanything` after install.
 
 - **Resolution order.** `personal` (if set) → cwd / given path → `findfile` (full ado-path) → default-extension fallback → PERSONAL fallback. The first hit wins.
 - **Extension fallbacks.** With the default `extension(ado)`, if `editanything foo` doesn't find `foo` or `foo.ado`, it also tries `foo.sthlp`, `foo.hlp`, then `foo.do`.
-- **Large files.** Very large files are slow in the Do-file Editor — `external` is usually the right call.
-- **Stata-supplied files.** Anything under `/ado/base/` or `/ado/updates/` is refused (the alternatives are printed and the command exits with rc 0) unless you pass `replace` (recommended) or `force`. The Viewer (`view`) and clipboard/external modes always work — they don't modify the file.
+- **Large files.** Very large files are slow in the Do-file Editor; `external` is usually the right call.
+- **Stata-supplied files.** Anything under `/ado/base/` or `/ado/updates/` is not opened for editing (the alternatives are printed and the command exits with rc 0) unless you pass `replace` (recommended) or `force`. The Viewer (`view`) and clipboard/external modes always work, because they don't modify the file.
 - **Mutually-exclusive open modes.** Only one of `editor`, `view`, `external`, `showpath`, `clipboard` may be specified.
 
 ---
 ## Installation notes
 
-The install command is under [Install](#install). To confirm it landed and try it:
+The install command is under [Install](#install). To confirm it installed and try it:
 
 ```stata
 which editanything
@@ -199,5 +199,5 @@ Elizabeth Teas · Sr Research Scientist, Far Harbor, LLC ·
 Issues and PRs welcome.
 
 ## Changelog
-- **2.0.2 (2026-11-09)**: `r(file)` and the banner always hold an absolute path. Files found in or relative to the working folder used to come back relative, and `replace` returned an unexpanded `~` path. `clipboard` reports a failed or missing `pbcopy`/`xclip` instead of always claiming success. The `doedit` failure message shows its return code, and suggested follow-up commands quote the full path. The Stata < 11 size guard, which could never run, is gone.
-- **2.0.1 (2026-11-09)**: `external` now hands the opener the real path. 2.0.0 passed Stata compound quotes to `open`/`start`/`xdg-open`, so the OS got a path that does not exist while the command still printed success. Opener failures on macOS and Linux are now reported with rc 691.
+- **2.0.2 (2026-11-09)**: `r(file)` and the banner always contain an absolute path. Files found in or relative to the working folder used to come back relative, and `replace` returned an unexpanded `~` path. `clipboard` reports a failed or missing `pbcopy`/`xclip` instead of always reporting success. The `doedit` failure message shows its return code, and suggested follow-up commands quote the full path. The Stata < 11 size guard, which could never run, is gone.
+- **2.0.1 (2026-11-09)**: `external` now passes the real path to the opener. 2.0.0 passed Stata compound quotes to `open`/`start`/`xdg-open`, so the OS got a path that does not exist while the command still printed success. Opener failures on macOS and Linux are now reported with rc 691.

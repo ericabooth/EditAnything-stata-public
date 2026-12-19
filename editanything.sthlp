@@ -54,7 +54,7 @@ Help file for {hi:editanything}
 
 {pstd}
 {cmd:editanything} is a one-command replacement for SSC's {help adoedit:adoedit}
-that works on {it:any} text file — not just {it:.ado}.  Point it at a filename
+that works on {it:any} text file, not just {it:.ado}.  Point it at a filename
 (with or without an extension) and it will:
 
 {phang2}1.  Search the current directory, the full ado-path
@@ -66,15 +66,15 @@ that works on {it:any} text file — not just {it:.ado}.  Point it at a filename
 {phang2}4.  Dispatch to the requested viewer/editor/external app.{p_end}
 
 {pstd}
-Supported text formats (this is just the {it:tested} list — anything plain-text
+Supported text formats (this is just the {it:tested} list; any plain-text file
 will open):
 
 {phang2}
-{bf:Stata} — {it:.ado .sthlp .hlp .smcl .do .mata}{break}
-{bf:Markup / docs} — {it:.md .markdown .html .htm .tex .bib .xml .rst}{break}
-{bf:Data}  — {it:.csv .tsv .txt .raw .log}{break}
-{bf:Code}  — {it:.R .r .py .js .css .sql .sh .bat .ps1}{break}
-{bf:Config} — {it:.json .yaml .yml .toml .ini .cfg .conf .env}
+{bf:Stata}: {it:.ado .sthlp .hlp .smcl .do .mata}{break}
+{bf:Markup / docs}: {it:.md .markdown .html .htm .tex .bib .xml .rst}{break}
+{bf:Data}: {it:.csv .tsv .txt .raw .log}{break}
+{bf:Code}: {it:.R .r .py .js .css .sql .sh .bat .ps1}{break}
+{bf:Config}: {it:.json .yaml .yml .toml .ini .cfg .conf .env}
 {p_end}
 
 {pstd}
@@ -147,7 +147,7 @@ the copy, so Stata updates won't overwrite your edits.
 {phang}
 {opt force} bypasses the guardrail on Stata-supplied files and edits them in
 place.  Without {opt force}, {opt replace}, {opt view}, {opt showpath},
-{opt external}, or {opt clipboard}, a Stata-supplied file is refused: the
+{opt external}, or {opt clipboard}, a Stata-supplied file is not opened for editing: the
 command prints the alternatives (with the file's full path) and exits with
 return code 0.
 
@@ -213,16 +213,16 @@ return code 0.
 {marker remarks}{...}
 {title:Remarks}
 
-{pstd}{ul:Why not just type {cmd:doedit}?}  Three reasons:
+{pstd}{ul:Why not just type {cmd:doedit}?}
 
-{phang2}1. {cmd:doedit} requires the {it:exact} path — {cmd:editanything} searches
-   the ado-path so {cmd:editanything regress} just works.{p_end}
-{phang2}2. {cmd:editanything} refuses to clobber Stata-supplied ados and offers
+{phang2}1. {cmd:doedit} requires the {it:exact} path; {cmd:editanything} searches
+   the ado-path, so {cmd:editanything regress} just works.{p_end}
+{phang2}2. {cmd:editanything} does not overwrite Stata-supplied ados and offers
    {opt replace} to copy them into PERSONAL first.{p_end}
 {phang2}3. {cmd:editanything} extends the workflow to any text file, not just
-   {it:.ado} — same muscle memory for {it:.py}, {it:.md}, {it:.csv}, etc.{p_end}
+   {it:.ado}, so the same command works for {it:.py}, {it:.md}, {it:.csv}, etc.{p_end}
 
-{pstd}{ul:What about huge files?}  Very large files can be slow in the
+{pstd}{ul:What about very large files?}  Very large files can be slow in the
 Do-file Editor.  Use {opt external} to delegate to your OS editor (BBEdit, VS Code, Notepad++,
 etc.) or {opt view} to skim read-only.
 
@@ -235,11 +235,11 @@ clipboard / external-app calls dispatch to the right OS-native tool.
 {marker changes}{...}
 {title:Changes}
 
-{pstd}2.0.2 (09nov2026): {cmd:r(file)} and the banner always hold an absolute
+{pstd}2.0.2 (09nov2026): {cmd:r(file)} and the banner always contain an absolute
 path; files found in or relative to the working folder used to come back
 relative, and {opt replace} returned an unexpanded {bf:~} path.  {opt clipboard}
 reports a failed or missing {cmd:pbcopy}/{cmd:xclip} instead of always
-claiming success.  The {cmd:doedit} failure message shows its return code, and
+reporting success.  The {cmd:doedit} failure message shows its return code, and
 suggested follow-up commands quote the full path.
 
 {pstd}2.0.1 (09nov2026): {opt external} now passes the real path to the opener
