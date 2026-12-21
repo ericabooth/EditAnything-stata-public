@@ -247,6 +247,18 @@ suggested follow-up commands quote the full path.
 exist while the command still reported success), and failures are reported.
 
 
+{title:Companion book}
+
+{pstd}
+{cmd:editanything} is used in Chapter 15 of:{p_end}
+
+{phang}
+Booth, E. A., and E. Teas.  January 2027.
+{it:Applied Program Evaluation Using Stata: A Practical Workflow from Data to}
+{it:Deliverables}.  Austin, TX: Applied Evidence Press.
+{browse "https://ericabooth.github.io/applied-evaluation-stata/"}{p_end}
+
+
 {marker authors}{...}
 {title:Authors}
 

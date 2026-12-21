@@ -187,6 +187,14 @@ net install editanything, from("https://raw.githubusercontent.com/ericabooth/Edi
 
 ---
 
+## Companion book
+
+`editanything` is used in Chapter 15 of:
+
+Booth, E. A., and E. Teas. January 2027. *Applied Program Evaluation Using Stata:
+A Practical Workflow from Data to Deliverables*. Austin, TX: Applied Evidence Press.
+<https://ericabooth.github.io/applied-evaluation-stata/>
+
 ## Authors
 
 Eric A. Booth · Sr Researcher, Texas 2036 · [eric.a.booth@gmail.com](mailto:eric.a.booth@gmail.com) · [@ericabooth](https://github.com/ericabooth)
