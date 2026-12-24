@@ -2,7 +2,7 @@
 
 **One Stata command to quickly open *any* text file from your Stata command line in your Do-file Editor, Viewer, or OS default app, not just `.ado`.**
 
-`editanything` is a drop-in upgrade to SSC's [`adoedit`](https://ideas.repec.org/c/boc/bocode/s457486.html). It searches the ado-path for the file you name (or goes to the exact file if path provided), opens it in the Do-file Editor by default (or view in the smcl viewer), and adds a stack of useful options for everything else you'd want to do with a text file from inside Stata.
+`editanything` is a drop-in upgrade to SSC's [`adoedit`](https://ideas.repec.org/c/boc/bocode/s430401.html). It searches the ado-path for the file you name (or goes to the exact file if path provided), opens it in the Do-file Editor by default (or view in the smcl viewer), and adds a stack of useful options for everything else you'd want to do with a text file from inside Stata.
 
 ```stata
 editanything regress.ado                  // refuses to edit a system ado; lists safe options
