@@ -235,16 +235,16 @@ clipboard / external-app calls dispatch to the right OS-native tool.
 {marker changes}{...}
 {title:Changes}
 
-{pstd}2.0.2 (09nov2026): {cmd:r(file)} and the banner always contain an absolute
-path; files found in or relative to the working folder used to come back
-relative, and {opt replace} returned an unexpanded {bf:~} path.  {opt clipboard}
-reports a failed or missing {cmd:pbcopy}/{cmd:xclip} instead of always
-reporting success.  The {cmd:doedit} failure message shows its return code, and
-suggested follow-up commands quote the full path.
+{phang}2.0.2 (09nov2026): {cmd:r(file)} and the banner give the full path.
+{opt clipboard} and {cmd:doedit} report their result, and the suggested follow-up
+commands quote the path.{p_end}
 
-{pstd}2.0.1 (09nov2026): {opt external} now passes the real path to the opener
-(2.0.0 passed Stata compound quotes, so the opener got a path that does not
-exist while the command still reported success), and failures are reported.
+{phang}2.0.1 (09nov2026): {opt external} opens files whose paths contain spaces on
+macOS, Linux, and Windows, and reports the opener's result.{p_end}
+
+{phang}2.0.0 (26may2026): opens any text file, with options to preview it, open it
+in its default app, copy it to the clipboard, create a new file, or copy a package
+file into PERSONAL.{p_end}
 
 
 {title:Companion book}

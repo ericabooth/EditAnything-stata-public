@@ -10,26 +10,13 @@
 *! the file to your OS default app, copy contents to the clipboard, create
 *! a new empty file, or safely clone a base/updates ado into PERSONAL.
 *
-* Changelog
-*   2.0.2  09nov2026  r(file) and the banner always carry an absolute path:
-*                     files found in or relative to the working folder were
-*                     returned relative, and replace returned an unexpanded
-*                     ~ path from c(sysdir_personal). Only a leading ~/ is
-*                     expanded (HOME, then USERPROFILE, then HOMEDRIVE and
-*                     HOMEPATH). clipboard reports a failed or missing
-*                     pbcopy/xclip instead of always printing success. The
-*                     doedit failure message shows its return code, and the
-*                     suggested follow-up commands quote the full path.
-*                     Removed the 32 KB guard for Stata < 11, which could not
-*                     run under version 14.
-*   2.0.1  09nov2026  external: the opener now receives the real path. macOS
-*                     and Linux call open/xdg-open through the shell with the
-*                     path single-quoted and report a failure; Windows passes
-*                     plain double quotes and backslashes to cmd /c start.
-*                     (2.0.0 sent Stata compound quotes, so the opener got a
-*                     path that does not exist and the command still reported
-*                     success.) Leading ~ also expands from USERPROFILE.
-*   2.0.0  26may2026  Previous release.
+* Versions
+*   2.0.2  09nov2026  full paths in r(file) and the banner; clipboard and doedit
+*                     report their result
+*   2.0.1  09nov2026  external opens paths that contain spaces and reports the
+*                     opener's result
+*   2.0.0  26may2026  opens any text file: preview, external, clipboard, new
+*                     file, and safe copy into PERSONAL
 
 program define editanything, rclass
     version 14

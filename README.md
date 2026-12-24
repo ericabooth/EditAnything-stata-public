@@ -206,5 +206,7 @@ Elizabeth Teas · Sr Research Scientist, Far Harbor, LLC ·
 Issues and PRs welcome.
 
 ## Changelog
-- **2.0.2 (2026-11-09)**: `r(file)` and the banner always contain an absolute path. Files found in or relative to the working folder used to come back relative, and `replace` returned an unexpanded `~` path. `clipboard` reports a failed or missing `pbcopy`/`xclip` instead of always reporting success. The `doedit` failure message shows its return code, and suggested follow-up commands quote the full path. The Stata < 11 size guard, which could never run, is gone.
-- **2.0.1 (2026-11-09)**: `external` now passes the real path to the opener. 2.0.0 passed Stata compound quotes to `open`/`start`/`xdg-open`, so the OS got a path that does not exist while the command still printed success. Opener failures on macOS and Linux are now reported with rc 691.
+
+- **2.0.2** (2026-11-09): `r(file)` and the banner give the full path. `clipboard` and `doedit` report their result, and the suggested follow-up commands quote the path.
+- **2.0.1** (2026-11-09): `external` opens files whose paths contain spaces on macOS, Linux, and Windows, and reports the opener's result.
+- **2.0.0** (2026-05-26): opens any text file, with options to preview it, open it in its default app, copy it to the clipboard, create a new file, or copy a package file into PERSONAL.
