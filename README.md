@@ -43,7 +43,7 @@ ssc install editanything
 To install the development version from this repository instead:
 
 ```stata
-net install editanything, from("https://raw.githubusercontent.com/ericabooth/EditAnything-stata-public/main/") replace force
+net install editanything, from("https://raw.githubusercontent.com/ericabooth/EditAnything-stata-public/main/") replace
 help editanything
 ```
 
@@ -178,12 +178,13 @@ help editanything
 editanything regress, showpath
 ```
 
-To uninstall / reinstall a newer version later:
+To update to a newer version later, run the install line again. To remove the package:
 
 ```stata
 ado uninstall editanything
-net install editanything, from("https://raw.githubusercontent.com/ericabooth/EditAnything-stata-public/main/") replace
 ```
+
+If Stata says that the criterion matches more than one package, an earlier update left a second entry in Stata's package list. Type `adoupdate editanything` first, which removes the extra entry, and then uninstall.
 
 ---
 
