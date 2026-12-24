@@ -159,8 +159,8 @@ return code 0.
 {title:Examples}
 
 {pstd}{ul:Open an ado from the ado-path}{p_end}
-{phang2}{cmd:. editanything regress}              {it:(finds regress.ado)}{p_end}
-{phang2}{cmd:. editanything regress.ado}{p_end}
+{phang2}{cmd:. editanything estout}               {it:(finds estout.ado)}{p_end}
+{phang2}{cmd:. editanything estout.ado}{p_end}
 
 {pstd}{ul:Open a help file in the Viewer (rendered SMCL)}{p_end}
 {phang2}{cmd:. editanything regress.sthlp, view}{p_end}
@@ -216,7 +216,7 @@ return code 0.
 {pstd}{ul:Why not just type {cmd:doedit}?}
 
 {phang2}1. {cmd:doedit} requires the {it:exact} path; {cmd:editanything} searches
-   the ado-path, so {cmd:editanything regress} just works.{p_end}
+   the ado-path, so {cmd:editanything estout} finds the file for you.{p_end}
 {phang2}2. {cmd:editanything} does not overwrite Stata-supplied ados and offers
    {opt replace} to copy them into PERSONAL first.{p_end}
 {phang2}3. {cmd:editanything} extends the workflow to any text file, not just
@@ -264,7 +264,7 @@ Booth, E. A., and E. Teas.  January 2027.
 
 {pstd}
 Eric A. Booth{break}
-Texas 2036{break}
+Sr Researcher, Texas 2036{break}
 Email: {browse "mailto:eric.a.booth@gmail.com":eric.a.booth@gmail.com}{break}
 GitHub: {browse "https://www.github.com/ericabooth":www.github.com/ericabooth}
 

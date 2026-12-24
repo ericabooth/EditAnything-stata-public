@@ -21,7 +21,7 @@ editanything report.pdf, external         // hand off to the OS default app
 ## Why you'd reach for this
 
 - **It's not just `.ado`.** `.sthlp`, `.hlp`, `.smcl`, `.do`, `.mata`, `.md`, `.html`, `.tex`, `.csv`, `.tsv`, `.txt`, `.raw`, `.log`, `.R`, `.py`, `.json`, `.yaml`, `.toml`, `.ini`, `.sql`, `.sh`, `.bat`, ... all open the same way.
-- **It finds the file.** Searches the current directory, the full Stata ado-path, and `PERSONAL`, so `editanything regress` just works without you knowing where the file is stored.
+- **It finds the file.** Searches the current directory, the full Stata ado-path, and `PERSONAL`, so `editanything estout` works without you knowing where the file is stored. Stata's own ado-files are found too, but they are not opened for editing (see `replace` and `force`).
 - **It won't clobber Stata.** It will not edit `/ado/base/` and `/ado/updates/` files in place. Use `replace` to clone the file into `PERSONAL` first; your edits survive Stata updates.
 - **Right tool for the job.**
   - `editor` (default): open in the Do-file Editor.
@@ -60,7 +60,7 @@ Requires Stata 14+.
 ### Edit any ado on your path
 
 ```stata
-editanything regress           // finds regress.ado on the ado-path
+editanything estout            // finds estout.ado on the ado-path
 editanything outreg2.ado
 ```
 
@@ -200,9 +200,7 @@ A Practical Workflow from Data to Deliverables*. Austin, TX: Applied Evidence Pr
 Eric A. Booth · Sr Researcher, Texas 2036 · [eric.a.booth@gmail.com](mailto:eric.a.booth@gmail.com) · [@ericabooth](https://github.com/ericabooth)
 
 Elizabeth Teas · Sr Research Scientist, Far Harbor, LLC ·
-[easohns@gmail.com](mailto:easohns@gmail.com) · 
-
---
+[easohns@gmail.com](mailto:easohns@gmail.com)
 
 Issues and PRs welcome.
 
