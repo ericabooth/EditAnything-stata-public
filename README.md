@@ -184,7 +184,7 @@ To update to a newer version later, run the install line again. To remove the pa
 ado uninstall editanything
 ```
 
-If Stata says that the criterion matches more than one package, an earlier update left a second entry in Stata's package list. Type `adoupdate editanything` first, which removes the extra entry, and then uninstall.
+If Stata says that the criterion matches more than one package, its package list has one entry from SSC and one from GitHub. Type `ado dir editanything` to see each entry's number, uninstall the first with `ado uninstall [1]` (use the number shown), and then list and uninstall the other.
 
 ---
 
