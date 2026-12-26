@@ -109,8 +109,8 @@ this for files that exceed the Do-file Editor's size limit or that are not
 plain text (e.g. {it:.pdf}, {it:.xlsx}, {it:.dta}, images).
 
 {phang}
-{opt showpath} skips opening the file entirely and just prints the clickable
-{help browse} link.  Useful in scripts where you want the path returned in
+{opt showpath} does not open the file.  It prints the file's path as a
+clickable link.  Useful in scripts where you want the path returned in
 {cmd:r(file)} without launching the editor.
 
 {phang}
